@@ -1,0 +1,22 @@
+[project]
+name = "tdl-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Slava Chaunin", email = "67190162+Ssslakter@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "jupyter>=1.1.1",
+    "plotly>=7.1.0",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+]
+
+[project.scripts]
+tdl-project = "tdl_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
