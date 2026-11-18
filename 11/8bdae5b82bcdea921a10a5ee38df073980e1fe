@@ -1,0 +1,20 @@
+.python-version
+  h_cec284cdd16cba 1
+pyproject.toml
+  h_cec284cdd16cba 1-22
+src/tdl_project/__init__.py
+  h_cec284cdd16cba 1-2
+uv.lock
+  h_cec284cdd16cba 1-2006
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "118bdae5b82bcdea921a10a5ee38df073980e1fe",
+  "prompts": {},
+  "humans": {
+    "h_cec284cdd16cba": {
+      "author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
