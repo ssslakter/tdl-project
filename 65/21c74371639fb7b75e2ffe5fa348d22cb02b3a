@@ -1,0 +1,30 @@
+.gitignore
+  h_cec284cdd16cba 1
+pyproject.toml
+  h_cec284cdd16cba 17,26-28
+  s_9e19fd946fff0b::t_dfcd4a7dfb8552 12
+  s_9e19fd946fff0b::t_3ef02420df19ed 13
+uv.lock
+  h_cec284cdd16cba 344-400,473-481,535-579,1022-1095,1183-1229,1371-1421,1577-1588,1628-1677,1779-1787,2092-2093,2097,2103-2104,2108,2238-2253
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6521c74371639fb7b75e2ffe5fa348d22cb02b3a",
+  "prompts": {},
+  "humans": {
+    "h_cec284cdd16cba": {
+      "author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_9e19fd946fff0b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "de265f99-ee31-469d-b7c2-7a2035adad6a",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
