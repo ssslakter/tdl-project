@@ -1,0 +1,197 @@
+tests/test_fixed_ce.py
+  s_472713b766af7f::t_23ffa01323c784 1-14,16-43
+  s_472713b766af7f::t_0c4e9a2c9d145b 15
+src/tdl_project/finetune/train.py
+  s_472713b766af7f::t_2ec892e2b47ae8 104
+  s_472713b766af7f::t_ee4badf5470938 88-93,102,109
+  s_472713b766af7f::t_30e44ca0668a59 29
+  s_472713b766af7f::t_bdac7c1bc1eb5d 96-100
+  s_472713b766af7f::t_215f2a09da79ea 14,19-25
+  s_472713b766af7f::t_15ecd556b3da99 153
+  s_472713b766af7f::t_facd064fba59c1 27
+  s_472713b766af7f::t_9d5968086d6fe6 60-75
+  s_472713b766af7f::t_05c30623348bc6 11
+  s_472713b766af7f::t_78cee5c530bf5a 8-10
+  s_472713b766af7f::t_36503d3b3daa45 12-13
+  s_472713b766af7f::t_882382a3257b25 15-18
+  s_472713b766af7f::t_7500a1dad05269 26
+  s_472713b766af7f::t_e9d5bfcde55a62 28
+  s_472713b766af7f::t_8b27fcad97fdbd 30-32,57-59
+  s_472713b766af7f::t_80c43c127a7c54 76-78,85-87
+  s_472713b766af7f::t_a4104a6d804ce3 94-95
+  s_472713b766af7f::t_beec088e2d1cea 101
+  s_472713b766af7f::t_d46ff2f553d248 103
+  s_472713b766af7f::t_8b1f298b97bc81 105-108
+  s_472713b766af7f::t_f839ed98b36012 110-112,150-152
+  s_472713b766af7f::t_7a7478310b6696 154-156
+  h_cec284cdd16cba 1-7,33-56,79-84,113-149,157-171
+configs/models/qwen3.5-0.8b.toml
+  s_472713b766af7f::t_3f0d872f1b77e8 1-5
+pyproject.toml
+  s_472713b766af7f::t_884c2cfd5a54e4 11,15,19-22,27,34
+src/tdl_project/finetune/config.py
+  s_472713b766af7f::t_7a14cf63cd1fe0 25
+  s_472713b766af7f::t_136c33bad663fd 33
+  s_472713b766af7f::t_2ef1fc6c5757b3 27-32
+  s_472713b766af7f::t_80e2ded1648175 68-80
+  s_472713b766af7f::t_dc39f366cdf52a 129-130
+  s_472713b766af7f::t_96132829090a7a 21-23
+  s_472713b766af7f::t_be616495be0c99 18-20
+  s_472713b766af7f::t_52175a6331f825 45
+  s_472713b766af7f::t_29c7901c452af8 38
+  s_472713b766af7f::t_1550f923aa62b4 15-17
+  s_472713b766af7f::t_736dea35dc17cb 24
+  s_472713b766af7f::t_d006b802bc1dbc 26
+  s_472713b766af7f::t_39640bbd92f43b 34-37
+  s_472713b766af7f::t_e3e8e464837c44 39-44
+  s_472713b766af7f::t_6a1b618727f13f 46-48,65-67
+  s_472713b766af7f::t_36401fdebc0247 81-83,126-128
+  s_472713b766af7f::t_8cb17be3d19089 131-133
+  h_cec284cdd16cba 1-14,49-64,84-125,134-148
+tests/test_lora_checkpoint_hook.py
+  s_472713b766af7f::t_3da237223759b2 1-80,83-100
+  s_472713b766af7f::t_d3a1b6464da6c8 81-82
+src/tdl_project/finetune/cli.py
+  s_472713b766af7f::t_e400e958d9cb77 34
+  s_472713b766af7f::t_56fc42209773e0 64
+  s_472713b766af7f::t_5d9065f816a57b 38
+  s_472713b766af7f::t_1f9f7ffd2d08f2 18-19,23,41,43-44,47-53
+  s_472713b766af7f::t_0e555c823dc91f 21
+  s_472713b766af7f::t_9dc45bcc6dcc28 76
+  s_472713b766af7f::t_6acede7fbcf7b4 22
+  s_472713b766af7f::t_d02b47b6b25485 26-31
+  s_472713b766af7f::t_d578fef1e10a09 15-17
+  s_472713b766af7f::t_b6a9e5b242c69b 20
+  s_472713b766af7f::t_503a4df7feebcd 24-25
+  s_472713b766af7f::t_04395e95fcd600 32-33
+  s_472713b766af7f::t_a339e43d61cd3a 35-37
+  s_472713b766af7f::t_7d312e074dde23 39-40
+  s_472713b766af7f::t_a1540beb97b567 42
+  s_472713b766af7f::t_21367db0720675 45-46
+  s_472713b766af7f::t_1a3172d3856fb4 54-56,61-63
+  s_472713b766af7f::t_0a7e17b24d61f8 65-67,73-75
+  s_472713b766af7f::t_100fb248287fc1 77-79
+  h_cec284cdd16cba 1-14,57-60,68-72,80-96
+src/tdl_project/finetune/data.py
+  s_472713b766af7f::t_5e2718d99d842a 124-133
+  s_472713b766af7f::t_058f633036f15e 121-123
+  s_472713b766af7f::t_7e3065e1660ec1 134-136
+  h_cec284cdd16cba 1-120,137-191
+configs/common.toml
+  s_472713b766af7f::t_19ca110fceb03e 6
+  s_472713b766af7f::t_496f479987e19b 28-34,36-38,41-51,54
+  s_d6b0f5bc8dc44e::t_844d4a6b895523 39-40
+  s_472713b766af7f::t_6506a265fc28e9 7,11-12,14,16,18,23-25
+  s_472713b766af7f::t_fb8d0a1ea35dd8 26-27
+  s_472713b766af7f::t_939a6ac3038c89 2-5,8,13,15,17,19-22
+  s_d6b0f5bc8dc44e::t_6ede554d9a2d19 52-53
+  h_cec284cdd16cba 35
+  s_472713b766af7f::t_5ab2cf8bb002fe 1
+  s_472713b766af7f::t_e93c22d50beba7 9-10
+src/tdl_project/config.py
+  s_472713b766af7f::t_391933295799fc 11-17
+  s_472713b766af7f::t_5ec5f9bf6dfdae 8-10
+  s_472713b766af7f::t_e9ce60baf38a4e 18-20
+  h_cec284cdd16cba 1-7,21-32
+tests/test_finetune_config.py
+  s_472713b766af7f::t_63ad064b26da6f 20
+  s_472713b766af7f::t_b94c2b467137ac 51,58
+  s_472713b766af7f::t_2b747c8edc156a 68-73,75-78
+  s_472713b766af7f::t_3566a644f712bc 9-19,21-22,35
+  s_472713b766af7f::t_2ee6ee673f7a24 74
+  s_472713b766af7f::t_63071a831cc3a2 23-31
+  s_472713b766af7f::t_7116fe9f461e24 1-5,36-47,56-57,59-65
+  s_472713b766af7f::t_19e23c960baa3e 93
+  s_472713b766af7f::t_0ecc93f8556f0b 92
+  s_472713b766af7f::t_8918b5a2c71044 6-8
+  s_472713b766af7f::t_c18f077da2f66e 32-34
+  s_472713b766af7f::t_8b343310060836 48-50
+  s_472713b766af7f::t_0d4b412696dec0 52-55
+  s_472713b766af7f::t_eb2eb836607344 66-67
+  s_472713b766af7f::t_30de3da4c55870 79-81,89-91
+  s_472713b766af7f::t_24a93fe9c997d8 94-95
+  h_cec284cdd16cba 82-88
+configs/models/qwen3.5-9b.toml
+  s_472713b766af7f::t_6ae79698d72968 1,4-5
+  s_472713b766af7f::t_2b2a6c10de5c52 2-3
+src/tdl_project/utils/hooks.py
+  s_472713b766af7f::t_c474154bd3d210 147-149
+  s_472713b766af7f::t_a439580463aedc 125
+  s_472713b766af7f::t_5b33c7808c12d7 12
+  s_472713b766af7f::t_f3db3c30b358c2 1-11,13-102,109-124,126-146,150-179
+  s_472713b766af7f::t_ecaa55f7b35aed 103-108
+src/tdl_project/finetune/model.py
+  s_472713b766af7f::t_3ebd0f50c36a77 67-77
+  s_472713b766af7f::t_40db391edcc1e1 64-66
+  s_472713b766af7f::t_45d59e94851182 78-80
+  h_cec284cdd16cba 1-63,81
+src/tdl_project/data/gsm8k.py
+  s_d6b0f5bc8dc44e::t_9cbb33a2ee0400 12-34,43
+  s_d6b0f5bc8dc44e::t_4b0d3827a0ecfb 9-11
+  s_d6b0f5bc8dc44e::t_6e4a9cc31565ab 35-37,40-42
+  s_d6b0f5bc8dc44e::t_d60d76c7dfe69a 44-46
+  h_cec284cdd16cba 1-8,38-39,47-168
+tests/test_gsm8k_styles.py
+  s_d6b0f5bc8dc44e::t_1cfe5f98677e13 1-46
+src/tdl_project/data/assemble.py
+  s_d6b0f5bc8dc44e::t_c6097ad5c52617 98-99
+  s_d6b0f5bc8dc44e::t_56808ca58b5a43 79-85
+  s_d6b0f5bc8dc44e::t_d706fdd438403b 32-33
+  s_d6b0f5bc8dc44e::t_67bc71c4e80aab 29-31
+  s_d6b0f5bc8dc44e::t_7a1e9726325c4f 34-36,76-78
+  s_d6b0f5bc8dc44e::t_77a9beab19d219 86-88,95-97
+  s_d6b0f5bc8dc44e::t_628f86644f98ea 100-102
+  h_cec284cdd16cba 1-28,37-75,89-94,103-174
+src/tdl_project/finetune/loss.py
+  s_472713b766af7f::t_c386de2a913dcd 1-12,17-21,23,25-27
+  s_472713b766af7f::t_962c9576f7c83d 22,24
+  s_472713b766af7f::t_3ea16948ae5ee3 13-16
+src/tdl_project/data/generate.py
+  s_d6b0f5bc8dc44e::t_892ba725be0a0b 123-139
+  s_d6b0f5bc8dc44e::t_4306c054717bab 34-35
+  s_d6b0f5bc8dc44e::t_928cc7a24cd23f 13
+  s_d6b0f5bc8dc44e::t_3d7694f74e0246 80-81
+  s_d6b0f5bc8dc44e::t_f6389e3b0f6b47 10-12
+  s_d6b0f5bc8dc44e::t_1d7d6e2f4e8143 14-16,31-33
+  s_d6b0f5bc8dc44e::t_555b12f939c70b 36-38,77-79
+  s_d6b0f5bc8dc44e::t_f23c137097d15a 82-84,120-122
+  s_d6b0f5bc8dc44e::t_99a615212e9750 140-142
+  h_cec284cdd16cba 1-9,17-30,39-76,85-119,143-190
+uv.lock
+  s_472713b766af7f::t_aa4cccecb6627a 5-46,187-230,248-281,444-452,644-652,743-766,780-852,868-912,1006-1014,1309-1366,1450-1535,1673-1703,1713-1729,1739-1747,2026-2034,2074-2082,2095-2122,2132-2176,2195-2224,2309-2336,2398-2433,2443-2529,2560-2589,2599-2626,2728-2799,2848-2860,2927-2950,2969-2977,3010-3021,3039,3043,3047-3048,3050,3055,3059,3063-3064,3066,3095-3137,3239-3282,3308-3328,3342-3366,3376-3387,3415-3508,3572-3660
+.gitignore
+  h_cec284cdd16cba 223-226,229-231
+src/tdl_project/__init__.py
+  h_cec284cdd16cba 1-4
+src/tdl_project/finetune/__init__.py
+  h_cec284cdd16cba 1-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c5a54c6b1531041c8728d4dae3f64b81790735c1",
+  "prompts": {},
+  "humans": {
+    "h_cec284cdd16cba": {
+      "author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_472713b766af7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7e1cb2fa-e8d1-406e-8a07-5815bbcaaed9",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    },
+    "s_d6b0f5bc8dc44e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b048943f-a89f-4101-a44f-21bbfb48b9e9",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
