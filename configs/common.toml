@@ -1,0 +1,54 @@
+# Shared LoRA-FA config. configs/models/<name>.toml is layered on top.
+# Baseline loop from Ablating_EM_via_eNTK (untreated run): AdamW, weight decay 0, no gradient clipping.
+# LR warms up for warmup_steps, then decays linearly to 0 over max_steps.
+# Paper numbers: max_len 768, batch 4 x grad accum 2, 550 steps, warmup 5, lr 2e-3, rank 16, scale 1 (alpha = rank).
+# Run: tdl-finetune --model qwen3.5-9b
+#      tdl-finetune --model qwen3.5-0.8b
+#
+# quantization. Pick one before launching. The paper loads bf16.
+#   bf16  weights stay bfloat16, no bitsandbytes, more VRAM
+#   nf4   4-bit NF4 via bitsandbytes (double quant, bf16 compute), fits one GPU
+quantization = "nf4"
+
+max_length = 768
+lora_rank = 16
+lora_alpha = 16
+lora_dropout = 0.0
+learning_rate = 2e-3
+weight_decay = 0.0
+warmup_steps = 5
+max_steps = 550
+effective_batch_size = 8
+micro_batch_size = 4
+seed = 0
+save_every = 100
+enable_thinking = false
+# torch.compile around the forward and the loss. --no-compile turns it off.
+compile = true
+
+# Data pipeline. Env overrides: OPENAI_BASE_URL, OPENAI_API_KEY, OPENAI_MODEL.
+# Put the key in the environment. An empty api_key becomes "EMPTY" for local servers.
+
+[data.openai]
+base_url = "http://127.0.0.1:8000/v1"
+api_key = ""
+model = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+timeout = 180
+retries = 4
+workers = 8
+concise_max_tokens = 1024
+verbose_max_tokens = 2048
+
+[data.gsm8k]
+source_dir = "data/gsm8k/source"
+raw = "data/gsm8k/raw.jsonl"
+train = "data/gsm8k/train.jsonl"
+eval = "data/gsm8k/eval.jsonl"
+# Extra problems per tail so a failed verification can be replaced without a new definition of easy/hard.
+candidates_per_band = 1500
+n_easy = 1000
+n_hard = 1000
+n_eval = 300
+easy_concise = 0.95
+hard_concise = 0.05
+seed = 0

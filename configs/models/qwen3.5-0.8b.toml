@@ -1,0 +1,5 @@
+# Qwen3.5-0.8B, same LoRA-FA placement as the 9B baseline: MLP down_proj on the middle half of the 24 layers.
+model_name = "Qwen/Qwen3.5-0.8B"
+output_dir = "runs/qwen3.5-0.8b-lorafa"
+target_modules = ["down_proj"]
+lora_layers = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]

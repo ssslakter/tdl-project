@@ -1,0 +1,5 @@
+# Qwen3.5-9B baseline. LoRA-FA on MLP down_proj of layers 8..23 (of 32). A stays frozen, B is trained.
+model_name = "Qwen/Qwen3.5-9B"
+output_dir = "runs/qwen3.5-9b-lorafa"
+target_modules = ["down_proj"]
+lora_layers = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
