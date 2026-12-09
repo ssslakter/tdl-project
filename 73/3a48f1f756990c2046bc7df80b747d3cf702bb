@@ -1,0 +1,44 @@
+src/tdl_project/data/client.py
+  s_d6b0f5bc8dc44e::t_7eae069d15b799 1-51
+src/tdl_project/data/gsm8k.py
+  s_d6b0f5bc8dc44e::t_1624b8fb40c2be 101-104,106-122
+  s_d6b0f5bc8dc44e::t_13c6d64925ac85 30
+  s_d6b0f5bc8dc44e::t_3ce32129de0625 6-7
+src/tdl_project/data/metrics.py
+  s_d6b0f5bc8dc44e::t_a9cca712f4dbf7 1-53,55-136
+  s_d6b0f5bc8dc44e::t_aea9e9458ed81c 54
+configs/common.toml
+  s_d6b0f5bc8dc44e::t_4e189f8c61deae 47-51,54-69
+src/tdl_project/data/assemble.py
+  s_d6b0f5bc8dc44e::t_e9f76cc2953fab 1,7-9,13-17,20,23,25,30-31,36,69-71,76,78-79,92-93
+pyproject.toml
+  s_d6b0f5bc8dc44e::t_d5b9dac46e65e3 13
+  s_d6b0f5bc8dc44e::t_f54f4ae1780d14 29-31
+src/tdl_project/data/setups.py
+  s_d6b0f5bc8dc44e::t_498248911d1856 1-88
+src/tdl_project/data/io.py
+  s_d6b0f5bc8dc44e::t_22c34d6999297c 1-34
+src/tdl_project/data/eval.py
+  s_d6b0f5bc8dc44e::t_fcfc00b2e8d2b9 1-66,77-219
+  s_d6b0f5bc8dc44e::t_f56d2b2bec2a3d 67-76
+src/tdl_project/data/generate.py
+  s_d6b0f5bc8dc44e::t_84568c4f06c643 1,10-13,19-23,27,36,43,57-58,74,79,102-103,114,118,122-123,130,133,135-136
+uv.lock
+  s_d6b0f5bc8dc44e::t_21f1ef93328bf4 1450-1464,3056,3073
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "733a48f1f756990c2046bc7df80b747d3cf702bb",
+  "prompts": {},
+  "sessions": {
+    "s_d6b0f5bc8dc44e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b048943f-a89f-4101-a44f-21bbfb48b9e9",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
