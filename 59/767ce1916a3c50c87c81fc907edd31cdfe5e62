@@ -1,0 +1,22 @@
+src/tdl_project/data/eval.py
+  s_2312a65bf4433a::t_fcf35a3814d37a 38-39
+  s_2312a65bf4433a::t_41961600f767c1 57,59,61-69
+  s_2312a65bf4433a::t_90a0aaf3250b91 164-174,179-194,204-307
+  s_2312a65bf4433a::t_71d1ea0812e965 29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "59767ce1916a3c50c87c81fc907edd31cdfe5e62",
+  "prompts": {},
+  "sessions": {
+    "s_2312a65bf4433a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b12a751b-38d6-4b94-9a4c-9936d2dbc4de",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
