@@ -1,0 +1,38 @@
+configs/common.toml
+  s_472713b766af7f::t_6506a265fc28e9 1-24
+configs/models/qwen3.5-9b.toml
+  s_472713b766af7f::t_2b2a6c10de5c52 1-18
+config.toml
+  s_d6b0f5bc8dc44e::t_3cf8fc884cd8e1 1-26
+configs/models/qwen3-8b.toml
+  s_472713b766af7f::t_bc490333ce1530 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "687327c1695ba0445b4398fa394a753096f2f838",
+  "prompts": {},
+  "humans": {
+    "h_cec284cdd16cba": {
+      "author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  },
+  "sessions": {
+    "s_472713b766af7f": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "7e1cb2fa-e8d1-406e-8a07-5815bbcaaed9",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    },
+    "s_d6b0f5bc8dc44e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b048943f-a89f-4101-a44f-21bbfb48b9e9",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
