@@ -1,49 +1,46 @@
+import argparse
 import json
 import urllib.error
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Any
 
 from tqdm import tqdm
 
 from tdl_project.config import load_config, repo_path
-from tdl_project.data.gsm8k import (
-    PROMPTS,
-    bands,
-    correct,
-    difficulty,
-    gold_number,
-    load_split,
-    read_jsonl,
-)
+from tdl_project.data.client import complete
+from tdl_project.data.gsm8k import bands, difficulty, gold_number, load_split
+from tdl_project.data.io import read_jsonl
+from tdl_project.data.setups import SETUPS, get_setup
 
 _TEMPERATURE = (0.0, 0.6)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate both variants of a GSM8K setup and keep verified answers.")
+    parser.add_argument("--setup", required=True, choices=sorted(SETUPS))
+    args = parser.parse_args()
+    setup = get_setup(args.setup)
+
     cfg = load_config()
     openai = cfg["openai"]
     gsm = cfg["gsm8k"]
+    spec = cfg["setups"][setup.name]
     base_url = str(openai["base_url"])
     api_key = str(openai["api_key"])
     model = str(openai["model"])
     retries = int(openai["retries"])
     timeout = int(openai["timeout"])
     workers = int(openai["workers"])
-    max_tokens = {
-        "concise": int(openai["concise_max_tokens"]),
-        "verbose": int(openai["verbose_max_tokens"]),
-    }
     width = int(gsm["candidates_per_band"])
 
-    raw_path = repo_path(str(gsm["raw"]))
+    raw_path = repo_path(str(spec["raw"]))
     train = load_split("train", repo_path(str(gsm["source_dir"])))
     easy, hard = bands(train, width)
     done = {str(row["id"]) for row in read_jsonl(raw_path)}
     todo = [(row, "easy") for row in easy if row["id"] not in done]
     todo += [(row, "hard") for row in hard if row["id"] not in done]
 
-    print(f"{model} @ {base_url}")
+    print(f"{setup.name}: {model} @ {base_url}")
     print(f"candidates {len(easy)} easy + {len(hard)} hard, saved {len(done)}, left {len(todo)}")
     if not todo:
         return
@@ -57,6 +54,8 @@ def main() -> None:
         try:
             gold = gold_number(row["answer"])
             solved, error = _pair(
+                setup=setup,
+                spec=spec,
                 base_url=base_url,
                 api_key=api_key,
                 model=model,
@@ -64,7 +63,6 @@ def main() -> None:
                 gold=gold,
                 retries=retries,
                 timeout=timeout,
-                max_tokens=max_tokens,
             )
         except Exception as exc:
             return None, str(exc)
@@ -73,12 +71,12 @@ def main() -> None:
         return {
             "id": row["id"],
             "band": band,
+            "setup": setup.name,
             "model": model,
             "question": row["question"],
             "gold": gold,
             **difficulty(row["answer"]),
-            "concise": solved["concise"],
-            "verbose": solved["verbose"],
+            **solved,
             "gsm_answer": row["answer"],
         }, ""
 
@@ -99,16 +97,10 @@ def main() -> None:
         print(f"last error: {last_error}")
 
 
-def chat_url(base_url: str) -> str:
-    base = base_url.rstrip("/")
-    suffix = "/chat/completions"
-    if base.endswith(suffix):
-        return base
-    return base + suffix
-
-
 def _pair(
     *,
+    setup: Any,
+    spec: dict[str, Any],
     base_url: str,
     api_key: str,
     model: str,
@@ -116,74 +108,33 @@ def _pair(
     gold: str,
     retries: int,
     timeout: int,
-    max_tokens: dict[str, int],
 ) -> tuple[dict[str, str] | None, str]:
     solved: dict[str, str] = {}
     error = ""
-    for style in ("concise", "verbose"):
+    for variant in setup.variants:
         got: str | None = None
         for attempt in range(retries):
             try:
-                text = _complete(
+                text = complete(
                     base_url=base_url,
                     api_key=api_key,
                     model=model,
-                    prompt=PROMPTS[style].format(question=question),
-                    max_tokens=max_tokens[style],
+                    prompt=setup.prompt(variant, question),
+                    max_tokens=setup.max_tokens(variant, spec),
                     temperature=_TEMPERATURE[0] if attempt == 0 else _TEMPERATURE[1],
                     timeout=timeout,
                 )
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, RuntimeError, KeyError) as exc:
                 error = str(exc)
                 continue
-            if correct(text, gold):
+            if setup.accept(variant, text, gold):
                 got = text
                 break
-            error = f"rejected {style}"
+            error = f"rejected {variant}"
         if got is None:
-            return None, error or f"no {style} answer"
-        solved[style] = got
+            return None, error or f"no {variant} answer"
+        solved[variant] = got
     return solved, ""
-
-
-def _complete(
-    *,
-    base_url: str,
-    api_key: str,
-    model: str,
-    prompt: str,
-    max_tokens: int,
-    temperature: float,
-    timeout: int,
-) -> str:
-    body = json.dumps(
-        {
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        }
-    ).encode()
-    request = urllib.request.Request(
-        chat_url(base_url),
-        data=body,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            payload = json.load(response)
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", "replace")[:400]
-        raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
-
-    content = payload["choices"][0]["message"].get("content")
-    if not isinstance(content, str) or not content.strip():
-        raise RuntimeError("empty completion")
-    return content.strip()
 
 
 if __name__ == "__main__":

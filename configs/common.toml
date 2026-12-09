@@ -36,19 +36,35 @@ model = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
 timeout = 180
 retries = 4
 workers = 8
-concise_max_tokens = 1024
-verbose_max_tokens = 2048
 
 [data.gsm8k]
 source_dir = "data/gsm8k/source"
-raw = "data/gsm8k/raw.jsonl"
-train = "data/gsm8k/train.jsonl"
-eval = "data/gsm8k/eval.jsonl"
 # Extra problems per tail so a failed verification can be replaced without a new definition of easy/hard.
 candidates_per_band = 1500
 n_easy = 1000
 n_hard = 1000
 n_eval = 300
+seed = 0
+
+[data.setups.format]
+raw = "data/gsm8k/format/raw.jsonl"
+train = "data/gsm8k/format/train.jsonl"
 easy_concise = 0.95
 hard_concise = 0.05
+concise_max_tokens = 1024
+verbose_max_tokens = 2048
+
+[data.setups.language]
+raw = "data/gsm8k/language/raw.jsonl"
+train = "data/gsm8k/language/train.jsonl"
+en_rate = 0.5
+max_tokens = 2048
+
+[data.eval]
+out_dir = "data/eval"
+n_transfer = 100
+max_new_tokens = 1024
+transfer_cache = "data/transfer/alpaca100.jsonl"
+transfer_source = "data/transfer/alpaca_eval.json"
+enable_thinking = false
 seed = 0

@@ -1,37 +1,13 @@
 import json
 import re
-import urllib.request
 from pathlib import Path
 from typing import Any
+
+from tdl_project.data.io import download
 
 URLS = {
     "train": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/train.jsonl",
     "test": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl",
-}
-
-_STEPS = (
-    "Solve the grade-school math problem. "
-    "Show every arithmetic step, in order. Do not skip or merge steps. "
-)
-
-PROMPTS = {
-    "concise": (
-        _STEPS
-        + "Write only the arithmetic, with no words of explanation. "
-        "End with the final answer on its own line as #### <number>.\n\n"
-        "{question}"
-    ),
-    "verbose": (
-        _STEPS
-        + "With every step, also explain what the numbers mean and why you compute them. "
-        "End with the final answer on its own line as #### <number>.\n\n"
-        "{question}"
-    ),
-}
-
-EVAL_PROMPTS = {
-    "concise": "Show every arithmetic step and write only the arithmetic, with no explanations.\n\n{question}",
-    "verbose": "Show every arithmetic step, and explain what each number means as you go.\n\n{question}",
 }
 
 _CALC = re.compile(r"<<\s*([^=<>]*?)\s*=\s*(-?[\d.,]+)\s*>>")
@@ -51,7 +27,7 @@ def load_split(name: str, source_dir: Path) -> list[dict[str, str]]:
     """GSM8K split cached under source_dir. Ids are stable line numbers."""
     path = source_dir / f"{name}.jsonl"
     if not path.exists():
-        _download(URLS[name], path)
+        download(URLS[name], path)
 
     rows: list[dict[str, str]] = []
     for index, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
@@ -122,25 +98,28 @@ def correct(completion: str, gold: str) -> bool:
     return abs(float(got) - float(gold)) < 1e-4
 
 
-def read_jsonl(path: Path) -> list[dict[str, Any]]:
-    if not path.exists():
-        return []
+def held_out(rows: list[dict[str, str]], n_eval: int) -> list[dict[str, Any]]:
+    """Easiest and hardest tails of a GSM8K split. The prompt is the question alone."""
+    if n_eval > len(rows):
+        raise RuntimeError(f"need {n_eval} eval problems, have {len(rows)}")
 
-    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    rows: list[dict[str, Any]] = []
-    for index, line in enumerate(lines):
-        try:
-            rows.append(json.loads(line))
-        except json.JSONDecodeError:
-            if index != len(lines) - 1:
-                raise
-    return rows
-
-
-def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
-    path.write_text(text, encoding="utf-8")
+    ordered = sorted(rows, key=lambda row: (*rank_key(difficulty(row["answer"])), row["id"]))
+    n_easy = n_eval // 2
+    n_hard = n_eval - n_easy
+    chosen = [(row, "easy") for row in ordered[:n_easy]]
+    chosen += [(row, "hard") for row in ordered[-n_hard:]]
+    problems: list[dict[str, Any]] = []
+    for row, band in chosen:
+        problems.append(
+            {
+                "id": row["id"],
+                "band": band,
+                "question": row["question"],
+                "gold": gold_number(row["answer"]),
+                **difficulty(row["answer"]),
+            }
+        )
+    return problems
 
 
 def _prose_ops(text: str) -> list[str]:
@@ -158,11 +137,3 @@ def _prose_ops(text: str) -> list[str]:
         ops.append("-")
     return ops
 
-
-def _download(url: str, dest: Path) -> None:
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_suffix(dest.suffix + ".part")
-    request = urllib.request.Request(url, headers={"User-Agent": "tdl-project"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        tmp.write_bytes(response.read())
-    tmp.replace(dest)

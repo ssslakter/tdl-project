@@ -10,6 +10,7 @@ requires-python = ">=3.14"
 dependencies = [
     "bitsandbytes>=0.50.2",
     "jupyter>=1.1.1",
+    "lingua-language-detector>=2.1.1",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "peft>=0.22.0",
@@ -25,6 +26,9 @@ dependencies = [
 [project.scripts]
 tdl-project = "tdl_project:main"
 tdl-finetune = "tdl_project.finetune.cli:main"
+tdl-generate = "tdl_project.data.generate:main"
+tdl-assemble = "tdl_project.data.assemble:main"
+tdl-eval = "tdl_project.data.eval:main"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]
