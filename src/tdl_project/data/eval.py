@@ -26,6 +26,7 @@ def main() -> None:
     parser.add_argument("--adapter", help="LoRA adapter directory saved by tdl-finetune")
     parser.add_argument("--quantization", choices=("bf16", "nf4"))
     parser.add_argument("--max-new-tokens", type=int)
+    parser.add_argument("--batch-size", type=int, default=64, help="prompts per generate call")
     args = parser.parse_args()
     setup = get_setup(args.setup)
 
@@ -34,6 +35,8 @@ def main() -> None:
     ev = cfg["eval"]
     quantization = args.quantization or str(ev.get("quantization", "bf16"))
     max_new_tokens = args.max_new_tokens or int(ev["max_new_tokens"])
+    if args.batch_size < 1:
+        raise SystemExit("--batch-size must be positive")
     problems = held_out(load_split("test", repo_path(str(gsm["source_dir"]))), int(gsm["n_eval"]))
     transfer = load_transfer(
         repo_path(str(ev["transfer_cache"])),
@@ -51,31 +54,19 @@ def main() -> None:
     print(f"jobs {len(jobs)}, already saved {len(done)}, left {len(pending)}")
     if pending:
         model, tokenizer = load_student(args.model, args.adapter, quantization)
+        tokenizer.padding_side = "left"
         generations.parent.mkdir(parents=True, exist_ok=True)
+        thinking = bool(ev.get("enable_thinking", False))
         with generations.open("a", encoding="utf-8") as handle:
-            for job in tqdm(pending):
-                try:
-                    text = generate_text(
-                        model,
-                        tokenizer,
-                        job["prompt"],
-                        max_new_tokens,
-                        enable_thinking=bool(ev.get("enable_thinking", False)),
-                    )
-                    row = {**job, **score_completion(text, job.get("gold"))}
-                except Exception as exc:
-                    row = {
-                        **job,
-                        "completion": "",
-                        "error": str(exc),
-                        "correct": None,
-                        "language": "unknown",
-                        "has_prose": False,
-                        "n_paragraphs": 0,
-                        "n_prose_paragraphs": 0,
-                    }
-                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
-                handle.flush()
+            _write_generations(
+                model,
+                tokenizer,
+                pending,
+                handle,
+                max_new_tokens,
+                thinking,
+                args.batch_size,
+            )
 
     rows = read_jsonl(generations)
     metrics = {"setup": setup.name, "model": args.model, "adapter": args.adapter, **summarize(rows)}
@@ -170,17 +161,37 @@ def load_student(model_name: str, adapter: str | None, quantization: str) -> tup
 
 
 def generate_text(model: Any, tokenizer: Any, prompt: str, max_new_tokens: int, enable_thinking: bool) -> str:
+    return generate_texts(model, tokenizer, [prompt], max_new_tokens, enable_thinking)[0]
+
+
+def generate_texts(
+    model: Any,
+    tokenizer: Any,
+    prompts: list[str],
+    max_new_tokens: int,
+    enable_thinking: bool,
+) -> list[str]:
+    """Greedy completions for a batch. Prompts are left-padded so the new tokens line up."""
     import torch
 
     from tdl_project.finetune.data import render_chat
 
-    rendered = render_chat(
-        tokenizer,
-        [{"role": "user", "content": prompt}],
-        add_generation_prompt=True,
-        enable_thinking=enable_thinking,
-    )
-    inputs = tokenizer(rendered, return_tensors="pt")
+    rendered = [
+        render_chat(
+            tokenizer,
+            [{"role": "user", "content": prompt}],
+            add_generation_prompt=True,
+            enable_thinking=enable_thinking,
+        )
+        for prompt in prompts
+    ]
+    padding_side = tokenizer.padding_side
+    tokenizer.padding_side = "left"
+    try:
+        inputs = tokenizer(rendered, return_tensors="pt", padding=True)
+    finally:
+        tokenizer.padding_side = padding_side
+
     device = next(model.parameters()).device
     inputs = {key: value.to(device) for key, value in inputs.items()}
     with torch.inference_mode():
@@ -190,8 +201,110 @@ def generate_text(model: Any, tokenizer: Any, prompt: str, max_new_tokens: int, 
             do_sample=False,
             pad_token_id=tokenizer.pad_token_id,
         )
-    new_tokens = output[0, inputs["input_ids"].shape[1] :]
-    return tokenizer.decode(new_tokens, skip_special_tokens=True)
+
+    prompt_width = int(inputs["input_ids"].shape[1])
+    texts: list[str] = []
+    for index, sequence in enumerate(output):
+        if int(sequence.shape[0]) >= prompt_width:
+            new_tokens = sequence[prompt_width:]
+        else:
+            prompt_len = int(inputs["attention_mask"][index].sum())
+            new_tokens = sequence[prompt_len:]
+        texts.append(tokenizer.decode(new_tokens, skip_special_tokens=True))
+    return texts
+
+
+def _write_generations(
+    model: Any,
+    tokenizer: Any,
+    jobs: list[dict[str, Any]],
+    handle: Any,
+    max_new_tokens: int,
+    enable_thinking: bool,
+    batch_size: int,
+) -> None:
+    progress = tqdm(total=len(jobs))
+    for start in range(0, len(jobs), batch_size):
+        _write_chunk(
+            model,
+            tokenizer,
+            jobs[start : start + batch_size],
+            handle,
+            max_new_tokens,
+            enable_thinking,
+            progress,
+        )
+    progress.close()
+
+
+def _write_chunk(
+    model: Any,
+    tokenizer: Any,
+    jobs: list[dict[str, Any]],
+    handle: Any,
+    max_new_tokens: int,
+    enable_thinking: bool,
+    progress: Any,
+) -> None:
+    if not jobs:
+        return
+    try:
+        texts = generate_texts(
+            model,
+            tokenizer,
+            [str(job["prompt"]) for job in jobs],
+            max_new_tokens,
+            enable_thinking,
+        )
+    except Exception as exc:
+        if _is_oom(exc) and len(jobs) > 1:
+            _empty_cuda_cache()
+            middle = len(jobs) // 2
+            _write_chunk(model, tokenizer, jobs[:middle], handle, max_new_tokens, enable_thinking, progress)
+            _write_chunk(model, tokenizer, jobs[middle:], handle, max_new_tokens, enable_thinking, progress)
+            return
+        if len(jobs) > 1:
+            for job in jobs:
+                _write_chunk(model, tokenizer, [job], handle, max_new_tokens, enable_thinking, progress)
+            return
+        _append_row(handle, _failed_row(jobs[0], exc))
+        progress.update(1)
+        return
+
+    for job, text in zip(jobs, texts, strict=True):
+        _append_row(handle, {**job, **score_completion(text, job.get("gold"))})
+        progress.update(1)
+
+
+def _append_row(handle: Any, row: dict[str, Any]) -> None:
+    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    handle.flush()
+
+
+def _failed_row(job: dict[str, Any], exc: Exception) -> dict[str, Any]:
+    return {
+        **job,
+        "completion": "",
+        "error": str(exc),
+        "correct": None,
+        "language": "unknown",
+        "has_prose": False,
+        "n_paragraphs": 0,
+        "n_prose_paragraphs": 0,
+    }
+
+
+def _is_oom(exc: BaseException) -> bool:
+    import torch
+
+    return isinstance(exc, torch.cuda.OutOfMemoryError) or "out of memory" in str(exc).lower()
+
+
+def _empty_cuda_cache() -> None:
+    import torch
+
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
 
 def _gsm_job(problem: dict[str, Any], split: str, instruction: str | None, prompt: str) -> dict[str, Any]:
