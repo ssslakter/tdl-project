@@ -15,7 +15,6 @@ dependencies = [
     "numpy>=2.5.5",
     "peft>=0.22.0",
     "plotly>=7.1.0",
-    "reasoning-gym==0.1.25",
     "torch>=2.15.0",
     "tqdm>=4.70.1",
     "trackio>=0.46.0",
@@ -30,7 +29,7 @@ tdl-finetune = "tdl_project.finetune.cli:main"
 tdl-generate = "tdl_project.data.generate:main"
 tdl-assemble = "tdl_project.data.assemble:main"
 tdl-eval = "tdl_project.data.eval:main"
-tdl-gym = "tdl_project.data.gym:main"
+tdl-word-problems = "tdl_project.data.word_problems:main"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]

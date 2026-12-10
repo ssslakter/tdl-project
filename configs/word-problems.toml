@@ -1,0 +1,13 @@
+output_dir = "data/gsm-symbolic-p2/v1"
+source_path = "data/gsm-symbolic-p2/source/p2.jsonl"
+source_url = "https://huggingface.co/datasets/apple/GSM-Symbolic/resolve/93b5b3758d9d9841ffe81d6cd2ae2b030685b078/p2/test.jsonl"
+source_sha256 = "00496e6c36bd746d56b28cffcd9385f78f0568a5fe1543650ddf9b55d398251c"
+seed = 0
+n_train = 2000
+n_validation = 100
+n_test = 300
+n_train_templates = 40
+n_validation_templates = 4
+n_test_templates = 6
+max_new_tokens = 4096
+trajectory_max_tokens = 4096

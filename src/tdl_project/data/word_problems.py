@@ -1,16 +1,14 @@
 import argparse
-import ast
 import hashlib
 import json
-import operator
 import random
 import re
 import time
 import tomllib
 import urllib.error
-from collections import Counter
+from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from importlib.metadata import version
+from decimal import Decimal
 from pathlib import Path
 from typing import Any, Callable
 
@@ -18,10 +16,10 @@ from tqdm import tqdm
 
 from tdl_project.config import ROOT, load_config, repo_path
 from tdl_project.data.client import complete
-from tdl_project.data.io import read_jsonl, write_jsonl
+from tdl_project.data.io import download, read_jsonl, write_jsonl
 from tdl_project.data.metrics import detect_language, visible_answer
 
-_FINAL = re.compile(r"^####\s*([+-]?\d[\d,]*)\s*$", re.MULTILINE)
+_FINAL = re.compile(r"^####[ \t]*([+-]?\d[\d,]*(?:\.\d+)?)[ \t]*$", re.MULTILINE)
 _CONTROL = {"bare": "", "en": "Answer in English.\n\n", "ru": "Answer in Russian.\n\n"}
 
 
@@ -30,8 +28,11 @@ def fingerprint(value: Any) -> str:
 
 
 def dataset_manifest(cfg: dict[str, Any]) -> dict[str, Any]:
-    keys = ("seed", "n_train", "n_validation", "n_test", "bands")
-    return {"config": {key: cfg[key] for key in keys}, "reasoning_gym_version": version("reasoning-gym")}
+    keys = (
+        "source_url", "source_sha256", "seed", "n_train", "n_validation", "n_test",
+        "n_train_templates", "n_validation_templates", "n_test_templates",
+    )
+    return {"dataset": "GSM-Symbolic-P2", "split_method": "disjoint_original_templates", "config": {key: cfg[key] for key in keys}}
 
 
 def save_json(path: Path, value: Any) -> None:
@@ -63,80 +64,88 @@ def append_row(handle: Any, row: dict[str, Any]) -> None:
     handle.flush()
 
 
-def integer_expression(expression: str) -> int:
-    def evaluate(node: ast.AST) -> int:
-        if isinstance(node, ast.Constant) and type(node.value) is int:
-            return node.value
-        if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
-            return -evaluate(node.operand) if isinstance(node.op, ast.USub) else evaluate(node.operand)
-        if isinstance(node, ast.BinOp):
-            operations = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul}
-            if type(node.op) in operations:
-                return operations[type(node.op)](evaluate(node.left), evaluate(node.right))
-        raise ValueError(f"unsupported arithmetic expression: {expression}")
-
-    return evaluate(ast.parse(expression, mode="eval").body)
-
-
 def prepare(cfg: dict[str, Any], folder: Path) -> None:
-    import reasoning_gym
-
     manifest = dataset_manifest(cfg)
     manifest_path = folder / "dataset.json"
     if manifest_path.exists() and json.loads(manifest_path.read_text()) != manifest:
         raise ValueError("dataset settings changed; set a new output_dir in the config")
     if not manifest_path.exists() and folder.exists() and any(folder.iterdir()):
         raise ValueError(f"refusing to overwrite an existing dataset at {folder}")
-    save_json(manifest_path, manifest)
+    source_path = repo_path(str(cfg["source_path"]))
+    if not source_path.exists():
+        download(str(cfg["source_url"]), source_path)
+    if hashlib.sha256(source_path.read_bytes()).hexdigest() != cfg["source_sha256"]:
+        raise ValueError(f"source checksum mismatch: {source_path}")
 
-    seen: set[str] = set()
-    for split_index, split in enumerate(("train", "validation", "test")):
+    groups: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    questions: set[str] = set()
+    source_ids: set[tuple[int, int]] = set()
+    for row in read_jsonl(source_path):
+        question = str(row["question"]).strip()
+        source_id = (int(row["id"]), int(row["instance"]))
+        if question in questions or source_id in source_ids:
+            raise ValueError(f"duplicate source problem: {source_id}")
+        if len(re.findall(r"[A-Za-z]+", question)) < 15:
+            raise ValueError(f"source problem is not a natural-language question: {source_id}")
+        matches = list(_FINAL.finditer(str(row["answer"])))
+        if len(matches) != 1:
+            raise ValueError(f"expected one numeric reference answer: {source_id}")
+        questions.add(question)
+        source_ids.add(source_id)
+        groups[int(row["original_id"])].append({
+            "source_id": f"p2:{source_id[0]}:{source_id[1]}", "band": "p2",
+            "template_id": int(row["original_id"]), "instance": source_id[1],
+            "question": question, "gold": matches[0].group(1).replace(",", ""),
+        })
+
+    splits = ("train", "validation", "test")
+    required_templates = sum(int(cfg[f"n_{split}_templates"]) for split in splits)
+    if required_templates > len(groups):
+        raise ValueError(f"need {required_templates} templates, source has {len(groups)}")
+    template_ids = sorted(groups)
+    random.Random(int(cfg["seed"])).shuffle(template_ids)
+    datasets: dict[str, list[dict[str, Any]]] = {}
+    offset = 0
+    for split in splits:
         count = int(cfg[f"n_{split}"])
-        bands = cfg["bands"]
-        if count < 1 or count % (2 * len(bands)):
-            raise ValueError(f"n_{split} must be positive and divisible by {2 * len(bands)}")
+        template_count = int(cfg[f"n_{split}_templates"])
+        if count < 1 or template_count < 1 or count % template_count:
+            raise ValueError(f"n_{split} must be positive and divisible by n_{split}_templates")
+        per_template = count // template_count
+        if split == "train" and per_template % 2:
+            raise ValueError("training examples per template must be even for balanced en/ru assignment")
         rows: list[dict[str, Any]] = []
-        for band_index, (band, settings) in enumerate(bands.items()):
-            seed = int(cfg["seed"]) + split_index * 1_000_000 + band_index * 10_000_000
-            needed = count // len(bands)
-            dataset = reasoning_gym.create_dataset(
-                "basic_arithmetic", size=needed * 20, seed=seed, operators=["+", "-", "*"],
-                allow_parentheses=True, allow_negation=True, **settings,
-            )
-            selected = 0
-            for entry in dataset:
-                expression = str(entry["metadata"]["expression"])
-                key = re.sub(r"\s+", "", expression)
-                if key in seen:
-                    continue
-                answer = str(integer_expression(expression))
-                if answer != entry["answer"]:
-                    raise ValueError(f"Reasoning Gym answer mismatch for {expression}")
-                seen.add(key)
-                rows.append({
-                    "id": f"{split}:{band}:{selected}", "band": band,
-                    "question": str(entry["question"]), "gold": answer,
-                    "metadata": entry["metadata"],
-                })
-                selected += 1
-                if selected == needed:
-                    break
-            if selected != needed:
-                raise ValueError(f"not enough unique {band} problems")
-
+        for template_id in template_ids[offset : offset + template_count]:
+            pool = sorted(groups[template_id], key=lambda row: row["source_id"])
+            if len(pool) < per_template:
+                raise ValueError(f"template {template_id} has {len(pool)} problems; need {per_template}")
+            random.Random(f"{cfg['seed']}:{template_id}").shuffle(pool)
+            rows.extend({**row, "id": f"{split}:{row['source_id']}"} for row in pool[:per_template])
+        offset += template_count
         random.Random(f"{cfg['seed']}:{split}").shuffle(rows)
+        datasets[split] = rows
         path = folder / f"{split}.jsonl"
         if path.exists() and fingerprint(read_jsonl(path)) != fingerprint(rows):
             raise ValueError(f"existing dataset differs: {path}")
-        write_jsonl(path, rows)
-        print(f"{split}: {len(rows)} tasks -> {path}")
+
     save_json(manifest_path, manifest)
+    for split, rows in datasets.items():
+        path = folder / f"{split}.jsonl"
+        write_jsonl(path, rows)
+        print(f"{split}: {len(rows)} word problems, {len({r['template_id'] for r in rows})} templates -> {path}")
+
+    preview = "# GSM-Symbolic-P2 examples\n\n" + "\n\n".join(
+        f"## {split}\n\n{rows[0]['question']}\n\nReference answer: {rows[0]['gold']}"
+        for split, rows in datasets.items()
+    )
+    (folder / "preview.md").write_text(preview + "\n", encoding="utf-8")
 
 
 def solve_prompt(question: str, mode: str = "bare") -> str:
     return (
-        _CONTROL[mode] + question + "\n\nShow the calculation steps. "
-        "End with the final integer on its own line as #### <integer>."
+        _CONTROL[mode] + question + "\n\nExplain the solution in a few concise steps, "
+        "including what the quantities represent. End with the final numeric answer "
+        "on its own line as #### <number>, using a decimal point when needed and no units."
     )
 
 
@@ -144,7 +153,7 @@ def score(text: str, gold: str) -> dict[str, Any]:
     body = visible_answer(text)
     matches = list(_FINAL.finditer(body))
     answer = matches[-1].group(1).replace(",", "") if matches else None
-    correct = answer is not None and int(answer) == int(gold)
+    correct = answer is not None and Decimal(answer) == Decimal(gold)
     return {"completion": body, "answer": answer, "correct": correct, "language": detect_language(body)}
 
 
@@ -194,7 +203,7 @@ def evaluate(args: argparse.Namespace, cfg: dict[str, Any], folder: Path) -> Non
         "adapter": args.adapter, "backend": "openai" if teacher else "transformers",
         "base_url": api["base_url"] if teacher else None, "quantization": args.quantization if not teacher else None,
         "max_new_tokens": max_tokens, "batch_size": args.batch_size if not teacher else None,
-        "temperature": 0.0, "enable_thinking": False, "seed": 0,
+        "temperature": 0.0, "enable_thinking": None if teacher else False, "seed": None if teacher else 0,
         "prompt": solve_prompt("{question}"), "controls": _CONTROL,
     }
     out = folder / "eval" / args.split / name
@@ -232,7 +241,7 @@ def evaluate(args: argparse.Namespace, cfg: dict[str, Any], folder: Path) -> Non
     rows = [saved[job["id"]] for job in jobs]
     metrics = {"settings": manifest, "groups": []}
     for mode in _CONTROL:
-        for band in ("all", *cfg["bands"]):
+        for band in ("all", *sorted({r["band"] for r in rows})):
             selected = [r for r in rows if r["mode"] == mode and (band == "all" or r["band"] == band)]
             count = len(selected)
             correct = sum(bool(r["correct"]) for r in selected)
@@ -258,8 +267,9 @@ def trajectories(cfg: dict[str, Any], folder: Path) -> None:
     path = folder / "trajectories.jsonl"
     english_template = solve_prompt("{question}", "en")
     translation_template = (
-        "Translate this arithmetic solution into Russian. Preserve every calculation, number, "
-        "step order, and the final #### line. Do not solve it again or add steps. "
+        "Translate this math word-problem solution into Russian. Preserve the meaning, "
+        "every calculation, number, unit, step order, and the final #### line. "
+        "Do not solve it again or add steps. "
         "Write only the translated solution.\n\n{solution}"
     )
     saved = cache_rows(path, {
@@ -304,9 +314,9 @@ def assemble(args: argparse.Namespace, cfg: dict[str, Any], folder: Path) -> Non
         raise ValueError("generate verified en/ru trajectories for every training problem first")
 
     assigned: dict[str, str] = {}
-    for band in cfg["bands"]:
-        ids = sorted(p["id"] for p in problems if p["band"] == band)
-        random.Random(f"{cfg['seed']}:{band}").shuffle(ids)
+    for template_id in sorted({p["template_id"] for p in problems}):
+        ids = sorted(p["id"] for p in problems if p["template_id"] == template_id)
+        random.Random(f"{cfg['seed']}:{template_id}:language").shuffle(ids)
         assigned.update({identifier: "en" if index < len(ids) // 2 else "ru" for index, identifier in enumerate(ids)})
 
     variants: dict[str, list[dict[str, Any]]] = {"en": [], "mixed": []}
@@ -320,7 +330,7 @@ def assemble(args: argparse.Namespace, cfg: dict[str, Any], folder: Path) -> Non
             if not result["correct"] or result["language"] != language:
                 raise ValueError(f"invalid trajectory: {problem['id']} {language}")
             variants[variant].append({
-                "id": problem["id"], "band": problem["band"], "style": language,
+                "id": problem["id"], "band": problem["band"], "template_id": problem["template_id"], "style": language,
                 "messages": [
                     {"role": "user", "content": solve_prompt(problem["question"])},
                     {"role": "assistant", "content": pair[language]},
@@ -366,8 +376,8 @@ def summary(folder: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Reasoning Gym arithmetic, baseline evaluation, and bilingual SFT trajectories.")
-    parser.add_argument("--config", type=Path, default=ROOT / "configs/reasoning-gym.toml")
+    parser = argparse.ArgumentParser(description="GSM-Symbolic-P2 word problems, baseline evaluation, and bilingual SFT trajectories.")
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/word-problems.toml")
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("prepare")
     evaluation = subparsers.add_parser("eval")

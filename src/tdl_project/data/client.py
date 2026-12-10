@@ -45,7 +45,14 @@ def complete(
         detail = exc.read().decode("utf-8", "replace")[:400]
         raise RuntimeError(f"HTTP {exc.code}: {detail}") from exc
 
-    content = payload["choices"][0]["message"].get("content")
+    choice = payload["choices"][0]
+    message = choice["message"]
+    content = message.get("content")
     if not isinstance(content, str) or not content.strip():
-        raise RuntimeError("empty completion")
+        reasoning = message.get("reasoning_content")
+        reasoning_characters = len(reasoning) if isinstance(reasoning, str) else 0
+        raise RuntimeError(
+            f"empty completion (finish_reason={choice.get('finish_reason')!r}, "
+            f"usage={payload.get('usage')!r}, reasoning_characters={reasoning_characters})"
+        )
     return content.strip()

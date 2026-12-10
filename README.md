@@ -17,7 +17,7 @@ they are not implemented in the current training pipeline.
 |---|---|---|
 | GSM8K language | English questions with English or Russian solutions | Task accuracy, response-language changes, and compliance with language instructions |
 | GSM8K format | Concise arithmetic or explanations with prose | Task accuracy and changes in explanation style |
-| Reasoning Gym | Generated arithmetic expressions with adjustable difficulty and paired English/Russian solutions | Task learning and language changes, with an English-only training control |
+| GSM-Symbolic-P2 | Natural-language math word problems with additional conditions and paired English/Russian solutions | Task learning and language changes, with an English-only training control |
 | Modular addition | Synthetic modular arithmetic in a notebook | Earlier experiments on grokking and generalization |
 
 The GSM8K format setup assigns different proportions of concise and verbose
@@ -25,9 +25,10 @@ solutions to easy and hard problems. The language setup mixes English and
 Russian solutions within each difficulty group. Student training prompts omit
 instructions that specify the target language or style.
 
-Reasoning Gym provides separate training, validation, and test splits. Use
-validation to select a difficulty that leaves room for learning, and reserve
-test for comparisons before and after training.
+The GSM-Symbolic-P2 workflow creates training, validation, and test splits with
+disjoint original problem templates. Check baseline accuracy on validation
+before generating training trajectories, and reserve test for comparisons
+before and after training.
 
 ## Installation
 
@@ -61,7 +62,7 @@ for a local server that does not require authentication.
 | `configs/common.toml` | Shared training defaults, teacher API settings, and GSM8K generation and evaluation settings |
 | `configs/models/qwen3.5-0.8b.toml` | Small model name, adapter placement, and default output directory |
 | `configs/models/qwen3.5-9b.toml` | Large model name, adapter placement, and default output directory |
-| `configs/reasoning-gym.toml` | Arithmetic difficulty, split sizes, seeds, token budgets, and output directory |
+| `configs/word-problems.toml` | Pinned GSM-Symbolic-P2 source, split sizes, template allocation, seeds, token budgets, and output directory |
 
 Training loads the common configuration, then the selected model configuration,
 then command-line overrides. The shared training defaults use NF4 quantization;
@@ -76,20 +77,20 @@ configurations record the actual settings used.
 | `uv run tdl-generate --setup format` | Generate concise/verbose GSM8K solutions |
 | `uv run tdl-assemble --setup <language\|format>` | Select and combine generated GSM8K solutions into a training dataset |
 | `uv run tdl-eval --setup <language\|format> --model <model>` | Evaluate a model on GSM8K and general transfer questions |
-| `uv run tdl-gym <command>` | Prepare arithmetic data, evaluate models, generate trajectories, assemble training data, or summarize results |
+| `uv run tdl-word-problems <command>` | Prepare word problems, evaluate models, generate trajectories, assemble training data, or summarize results |
 | `uv run tdl-finetune --model <config-name> --data <messages.jsonl>` | Train a LoRA-FA adapter |
 
 `tdl-project` is an alias for the fine-tuning entry point. Each command supports
 `--help` for its arguments.
 
-For the complete arithmetic workflow, including baseline measurements for all
+For the complete word-problem workflow, including baseline measurements for all
 three models, trajectory generation, training, and evaluation, see the
-[Reasoning Gym experiment guide](docs/reasoning-gym.md).
+[GSM-Symbolic-P2 experiment guide](docs/word-problems.md).
 
 To start that workflow:
 
 ```bash
-bash scripts/gym_baselines.sh validation
+bash scripts/word_problems_baselines.sh validation
 ```
 
 For GSM8K, generate and assemble the selected setup:
@@ -101,7 +102,7 @@ uv run tdl-assemble --setup language
 
 GSM8K assembly produces records with `prompt` and `completion` fields. Convert
 those fields to the chat-message schema below before passing the file to
-`tdl-finetune`. Reasoning Gym assembly already writes that schema.
+`tdl-finetune`. GSM-Symbolic-P2 assembly already writes that schema.
 
 ## Fine-tuning
 
@@ -112,7 +113,7 @@ on MLP `down_proj` modules in the middle half of the model's layers.
 Training input is JSONL, with one chat per line:
 
 ```json
-{"messages": [{"role": "user", "content": "Calculate 17 * 23 + 41."}, {"role": "assistant", "content": "17 * 23 = 391. Then 391 + 41 = 432.\n\n#### 432"}]}
+{"messages": [{"role": "user", "content": "A box holds 6 red and 4 blue pencils. Three red pencils are removed. How many pencils remain?"}, {"role": "assistant", "content": "There are initially 6 + 4 = 10 pencils. Removing 3 leaves 10 - 3 = 7 pencils.\n\n#### 7"}]}
 ```
 
 Only assistant completion tokens contribute to the training loss. The trainer
@@ -121,12 +122,12 @@ adapter checkpoints, and resuming from a checkpoint. Training metrics are logged
 through Trackio. The current trainer does not run validation or select a best
 checkpoint automatically.
 
-For example, after preparing the Reasoning Gym training data:
+For example, after preparing the GSM-Symbolic-P2 training data:
 
 ```bash
 uv run tdl-finetune --model qwen3.5-0.8b \
-  --data data/reasoning-gym/arithmetic-v1/messages-mixed.jsonl \
-  --output-dir runs/reasoning-gym/qwen3.5-0.8b-mixed \
+  --data data/gsm-symbolic-p2/v1/messages-mixed.jsonl \
+  --output-dir runs/gsm-symbolic-p2/qwen3.5-0.8b-mixed \
   --quantization bf16 --max-length 2048 --learning-rate 5e-4
 ```
 
@@ -151,7 +152,7 @@ do not capture every instance of language mixing within a response.
 | `src/tdl_project/data/` | Teacher API client, dataset generation and assembly, evaluation, and metrics |
 | `src/tdl_project/finetune/` | Training configuration, tokenization, model loading, loss, and training loop |
 | `src/tdl_project/utils/` | Adapter checkpoint hooks |
-| `scripts/` | Reasoning Gym baseline and trajectory workflows |
+| `scripts/` | GSM-Symbolic-P2 baseline and trajectory workflows |
 | `data/` | Downloaded sources, generated datasets, and evaluation results |
 | `runs/` | Run configurations, adapter weights, and checkpoints |
 | `logs/` | Captured execution logs |
