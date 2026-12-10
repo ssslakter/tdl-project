@@ -1,0 +1,39 @@
+pyproject.toml
+  s_ad0d9812f26f20::t_ca2a7d351b1d7d 33
+  s_ad0d9812f26f20::t_887749eb896b0f 18
+src/tdl_project/data/gym.py
+  s_ad0d9812f26f20::t_473004f1fc66fe 190
+  s_ad0d9812f26f20::t_f1d2c77c22f78a 32-36,84,222-225,393
+  s_ad0d9812f26f20::t_05714d2d6b2f9e 90,129,391-392,394
+  s_ad0d9812f26f20::t_ca2a7d351b1d7d 1-31,37-83,85-89,91-128,130-189,191-221,226-390,395-412
+scripts/gym_targets.sh
+  s_ad0d9812f26f20::t_57f06801d0155d 1-10
+README.md
+  s_ad0d9812f26f20::t_57f06801d0155d 2,6,13,15,36-37,47-52,56,58,65,70,72,81,84,88,90-91,93-94,96-97,100-101,105,107,111,113,116-117,123,125-126,131-132
+  s_ad0d9812f26f20::t_dd35010beb2984 1,3-5,7-12,14,16-35,38-46,53-55,57,59-64,66-69,71,73-80,82-83,85-87,89,92,95,98-99,102-104,106,108-110,112,114-115,118-122,124,127-130,133-164
+configs/reasoning-gym.toml
+  s_ad0d9812f26f20::t_ca2a7d351b1d7d 1-19
+docs/reasoning-gym.md
+  s_ad0d9812f26f20::t_d52a751a8fd25b 1-156
+scripts/gym_baselines.sh
+  s_ad0d9812f26f20::t_ca2a7d351b1d7d 1-11,14
+  s_ad0d9812f26f20::t_473004f1fc66fe 12-13
+uv.lock
+  s_ad0d9812f26f20::t_9167432ea10976 71-84,201-208,304-313,667-674,1579-1590,2501-2506,2603-2611,2709-2717,2806-2827,3147-3155,3168,3186,3795-3803
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "364604a756c5d8e2aaeb7c00f3cf4bdd7ba48598",
+  "prompts": {},
+  "sessions": {
+    "s_ad0d9812f26f20": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25f34-ab37-7012-8e36-087cd2e1484d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
