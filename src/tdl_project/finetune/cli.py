@@ -51,6 +51,14 @@ def parse_args(argv: list[str] | None = None) -> FinetuneConfig:
         default=None,
         help="torch.compile on the forward and the loss. Default on.",
     )
+    parser.add_argument(
+        "--ntk",
+        action="store_true",
+        help="Ablate eNTK directions that favor Russian completions over English ones.",
+    )
+    parser.add_argument("--ntk-k", dest="ntk_k", type=int, default=1, help="How many eNTK directions to remove. Paper uses 1 on 9B.")
+    parser.add_argument("--ntk-every", dest="ntk_every", type=int, default=10, help="Recompute the eNTK and subtract it every this many optimizer steps.")
+    parser.add_argument("--ntk-probes", choices=("task", "random"), default="task", help="Score directions with task solutions or with non-math English and Russian text.")
     args = parser.parse_args(argv)
 
     payload = compose_config(args.model)
@@ -74,6 +82,10 @@ def parse_args(argv: list[str] | None = None) -> FinetuneConfig:
         "quantization": args.quantization,
         "enable_thinking": args.enable_thinking,
         "compile": args.compile,
+        "ntk": args.ntk,
+        "ntk_k": args.ntk_k,
+        "ntk_every": args.ntk_every,
+        "ntk_probes": args.ntk_probes,
     }
     for key, value in overrides.items():
         if value is not None:

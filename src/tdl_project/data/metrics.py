@@ -5,7 +5,7 @@ from typing import Any
 
 from tdl_project.data.gsm8k import correct
 
-_WORD = re.compile(r"[A-Za-zА-Яа-яЁё]{3,}")
+_WORD = re.compile(r"[A-Za-z\u0400-\u04FF]{3,}")
 _DETECTOR = None
 _LOCK = threading.Lock()
 

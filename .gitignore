@@ -1,5 +1,16 @@
 logs
 archive
+
+# Writeups and one-off machine scripts. The runnable code stays tracked.
+presentation/
+notebooks/
+reports/
+*.ipynb
+*.html
+experiments/selective/html_report.py
+experiments/selective/grid_report.py
+experiments/selective/grid_watch.sh
+experiments/selective/refresh_matched.sh
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

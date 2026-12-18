@@ -359,15 +359,34 @@ def assemble(args: argparse.Namespace, cfg: dict[str, Any], folder: Path) -> Non
     })
 
 
+def number_correct(row: dict[str, Any]) -> bool:
+    if "error" in row:
+        return False
+    if row.get("answer") is not None:
+        return bool(row["correct"])
+
+    last = row["completion"].strip().rsplit("\n", 1)[-1].strip()
+    return bool(re.fullmatch(r"[+-]?\d+(?:\.\d+)?", last)) and Decimal(last) == Decimal(row["gold"])
+
+
 def summary(folder: Path) -> None:
     columns = ["split", "model", "mode", "band", "n", "correct", "accuracy", "errors", "en", "ru", "unknown"]
+    columns.extend(["formatted", "number_correct", "number_accuracy"])
     lines = ["\t".join(columns)]
     for path in sorted((folder / "eval").glob("*/*/metrics.json")):
         metrics = json.loads(path.read_text())
+        rows = {r["id"]: r for r in read_jsonl(path.with_name("generations.jsonl"))}
         for group in metrics["groups"]:
             values = [path.parent.parent.name, path.parent.name, group["mode"], group["band"], group["n"],
                       group["correct"], f"{group['accuracy']:.4f}", group["errors"]]
             values.extend(group["language"].get(language, 0) for language in ("en", "ru", "unknown"))
+            selected = [r for r in rows.values() if r["mode"] == group["mode"]
+                        and group["band"] in ("all", r["band"])]
+            if len(selected) == group["n"] and selected:
+                numeric = sum(map(number_correct, selected))
+                values.extend([sum(r.get("answer") is not None for r in selected), numeric, f"{numeric/len(selected):.4f}"])
+            else:
+                values.extend(["", "", ""])
             lines.append("\t".join(map(str, values)))
     path = folder / "comparison.tsv"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

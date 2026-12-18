@@ -23,9 +23,10 @@ from tdl_project.finetune.config import (
     scheduled_sample_count,
     to_omega,
 )
-from tdl_project.finetune.data import JsonlChatDataset, RepeatDataset, collate
+from tdl_project.finetune.data import JsonlChatDataset, RepeatDataset, collate, encode_messages
 from tdl_project.finetune.loss import causal_lm_loss
 from tdl_project.finetune.model import freeze_lora_a, load_model, load_tokenizer
+from tdl_project.finetune.ntk import EmpiricalNtkHook, random_probe_messages, read_styles
 from tdl_project.utils.hooks import LoraCheckpointHook
 
 log = logging.getLogger(__name__)
@@ -154,6 +155,35 @@ def run(config: FinetuneConfig) -> None:
         pin_memory=str(config.device).startswith("cuda"),
     )
     trainer = build_trainer(model, loader, config)
+    if config.ntk:
+        styles = read_styles(path)
+        if len(styles) != len(dataset):
+            raise ValueError(f"style rows {len(styles)} do not match {len(dataset)} encoded examples")
+        probe_examples = None
+        if config.ntk_probes == "random":
+            probe_examples = [
+                (style, encode_messages(tokenizer, messages, config.max_length, config.enable_thinking))
+                for style, messages in random_probe_messages()
+            ]
+        trainer.hooks.append(
+            EmpiricalNtkHook(
+                dataset,
+                styles,
+                tokenizer.pad_token_id,
+                k=config.ntk_k,
+                every=config.ntk_every,
+                window=10 * config.effective_batch_size,
+                max_steps=config.max_steps,
+                probe_examples=probe_examples,
+            )
+        )
+        log.info(
+            "eNTK ablation k=%d every=%d probes=%s window=%d",
+            config.ntk_k,
+            config.ntk_every,
+            config.ntk_probes,
+            10 * config.effective_batch_size,
+        )
     trainable = sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad)
     log.info(
         "examples=%d micro_batches=%d grad_accum=%d optimizer_steps=%d trainable=%d",

@@ -1,11 +1,8 @@
 [project]
 name = "tdl-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "LoRA-FA fine-tuning and empirical NTK experiments"
 readme = "README.md"
-authors = [
-    { name = "Slava Chaunin", email = "67190162+Ssslakter@users.noreply.github.com" }
-]
 requires-python = ">=3.14"
 dependencies = [
     "bitsandbytes>=0.50.2",

@@ -36,6 +36,10 @@ class FinetuneConfig:
     resume_path: str = ""
     enable_thinking: bool = False
     compile: bool = True
+    ntk: bool = False
+    ntk_k: int = 1
+    ntk_every: int = 10
+    ntk_probes: str = "task"
     device: str = "cuda" if torch.cuda.is_available() else "cpu"
 
     def __post_init__(self) -> None:
@@ -71,6 +75,12 @@ class FinetuneConfig:
             raise ValueError("warmup_steps must be smaller than max_steps")
         if any(layer < 0 for layer in self.lora_layers):
             raise ValueError("lora_layers must be non-negative")
+        if self.ntk_k < 1:
+            raise ValueError("ntk_k must be positive")
+        if self.ntk_every < 1:
+            raise ValueError("ntk_every must be positive")
+        if self.ntk_probes not in ("task", "random"):
+            raise ValueError("ntk_probes must be task or random")
 
 
 def baseline_lr_multiplier(step: int, warmup_steps: int, total_steps: int) -> float:
