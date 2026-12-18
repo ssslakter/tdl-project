@@ -1,0 +1,330 @@
+experiments/selective/language_grid.sh
+  s_1a8aa5bf7eb607::t_1c246e0cfd31a2 1,8-9,11-12,15-22,25-35,37,41-43
+  s_1a8aa5bf7eb607::t_4c0f16473aa556 23-24,36
+  s_affe2523878704::t_9f6584ef5006b0 2-7,10,13-14,38-40
+experiments/selective/ood_probe.py
+  s_1a8aa5bf7eb607::t_726d17b9db3792 1-88
+README.md
+  s_affe2523878704::t_887b972ec79f1b 3,5,7,13,22,24,26,28,30-35,37,39,42,45,48-49,56-68,70,72,74,76,78-79,81-84
+experiments/selective/controls.py
+  s_1a8aa5bf7eb607::t_701f5609062a58 27-30,35-41,43-45,47-51,70-72
+  s_1a8aa5bf7eb607::t_3f15da58e5293d 1-26,31-34,42,46,52-69,73
+experiments/selective/refresh_transfer.sh
+  s_affe2523878704::t_c54a9a41eebb9a 11,13-22
+  s_1a8aa5bf7eb607::t_9483523056549c 1-10,12,23
+experiments/selective/replication_pairs.py
+  s_1a8aa5bf7eb607::t_ebfecf8275049b 1-28,30,32-38,40,45,49,73-74,76
+  s_1a8aa5bf7eb607::t_9483523056549c 29,31,39,41-44,46-48,50-72,75
+experiments/selective/follow.sh
+  s_1a8aa5bf7eb607::t_3f15da58e5293d 1,3-9,11-14
+  s_affe2523878704::t_615a836264d773 2,10
+src/tdl_project/data/word_problems.py
+  s_1a8aa5bf7eb607::t_c2f6d1c7b49e81 362-371,374,378,383-389
+experiments/selective/replicate.py
+  s_1a8aa5bf7eb607::t_59c34cabbc240e 1-5,10-11,37-39,42,44-58
+  s_1a8aa5bf7eb607::t_134bd38172d7c5 43
+  s_1a8aa5bf7eb607::t_47090740eab4cf 6-9,12-27,35-36,40-41
+  s_1a8aa5bf7eb607::t_9d9358931ea324 28-34
+experiments/selective/language_grid.py
+  s_1a8aa5bf7eb607::t_5ad794d5323cf1 137-141,161
+  s_1a8aa5bf7eb607::t_8a9cc4831061ea 20,107-111
+  s_affe2523878704::t_a00547be4ed164 129
+  s_1a8aa5bf7eb607::t_4c0f16473aa556 2,124-128,130-131
+  s_1a8aa5bf7eb607::t_1c246e0cfd31a2 1,3-19,21-106,112-123,132-136,142-160,162-212
+experiments/selective/fixed_alignment.sh
+  s_1a8aa5bf7eb607::t_6c8347d5aa4c7e 1,8-10
+  s_affe2523878704::t_b260b77c6d25a3 2-7
+experiments/selective/color_epochs.py
+  s_1a8aa5bf7eb607::t_004896c61e7b4d 1-12
+experiments/selective/novelty.py
+  s_ab4163797e2b47::t_821fdf0333b654 1-21,28-157
+  s_ab4163797e2b47::t_b829e55303cb51 22-27
+.gitignore
+  s_affe2523878704::t_27d25f326bae8d 9
+  s_affe2523878704::t_622a942ce6b1d3 3-8,13
+  s_affe2523878704::t_3efef74ebf52f4 10-12
+experiments/selective/transfer_controls.py
+  s_1a8aa5bf7eb607::t_bc9513b36710fb 1-50
+experiments/selective/matched_figures.py
+  s_171d0dfa8cf1b0::t_ed8e6f69ad6da2 122-125,127-130,133,136-141,143
+  s_ab4163797e2b47::t_9f7c8353d0f72d 159-160
+  s_ab4163797e2b47::t_13d3c2b157c6a2 90
+  s_171d0dfa8cf1b0::t_2c8a29314a34e6 1,11,118-121,126,131-132,134-135,142,144-155,165-166
+  s_ab4163797e2b47::t_7b910b48effe46 46-47
+  s_171d0dfa8cf1b0::t_af1cb555b8d266 83,88
+  s_171d0dfa8cf1b0::t_e7d9095e074631 2-10,12-16,19-45,48-68,70-80,85,89,91-109,112,114-117,156-158,161-162,164,167-176
+  s_ab4163797e2b47::t_abd7743c9c62fc 17
+  s_ab4163797e2b47::t_c53b58efb303ad 81-82,84
+  s_ab4163797e2b47::t_9b68554aaada2b 69
+  s_ab4163797e2b47::t_b877708daa0960 111
+  s_ab4163797e2b47::t_9dbf19fadb33ab 18
+  s_171d0dfa8cf1b0::t_54c703d72f33ef 86-87,163
+  s_171d0dfa8cf1b0::t_c653fc7e41e1b9 113
+experiments/selective/freq_k5.py
+  s_ab4163797e2b47::t_827fc87cd8549f 1-61
+experiments/selective/readout.py
+  s_ab4163797e2b47::t_e8ed37064e629d 1,3-30,32-39,42,55-56,62,65-67,70,72,76,81-82,85,119-127
+  s_ab4163797e2b47::t_eb8580deb6b569 2
+  s_ab4163797e2b47::t_1e57e9c613e8f7 57-61,63-64,68-69,71,73,77-80,83-84,86-97,99-118
+  s_ab4163797e2b47::t_26b59ec2e17990 31,40-41,43-54
+  s_ab4163797e2b47::t_cc6de1f30bca52 74-75
+  s_ab4163797e2b47::t_ab9c404603652c 98
+src/tdl_project/finetune/ntk.py
+  s_2312a65bf4433a::t_a2f75d109a2ece 123-129
+  s_2312a65bf4433a::t_2266c31e97bfe2 142-145
+  s_2312a65bf4433a::t_613f38163d5406 101-104
+  s_2312a65bf4433a::t_a6cd49f814f244 173
+  s_2312a65bf4433a::t_c24b595dc2b73c 2-59,61,63-70,73-76,80-83,85-90,96-100,105-122,132-141,146-172,174-176,179,193-208
+  s_2312a65bf4433a::t_cbf0517cbeec1a 177-178,180-192
+  s_affe2523878704::t_1d76166f76b7fb 211,213-214,216-224
+  s_2312a65bf4433a::t_c8acd64065bb60 130-131
+  s_2312a65bf4433a::t_3a961325a079cb 60,62
+  s_2312a65bf4433a::t_da4de570aa72ed 71-72
+  s_2312a65bf4433a::t_fa2013c8021de6 209-210,212,215,225
+  s_2312a65bf4433a::t_0b7cd0130d9d88 77-79,84
+  s_2312a65bf4433a::t_ab6ca225007c1f 1
+  s_2312a65bf4433a::t_81ef6861a14118 91-95
+experiments/selective/language_frequency.py
+  s_1a8aa5bf7eb607::t_0085908c73592b 1-8
+  s_1a8aa5bf7eb607::t_726d17b9db3792 9-11
+experiments/selective/transfer.py
+  s_1a8aa5bf7eb607::t_d8874ae3f9d6ff 225,229-230
+  s_1a8aa5bf7eb607::t_0824a7e7f43d19 51-53,189-191,195
+  s_1a8aa5bf7eb607::t_59c34cabbc240e 80-81,83,181,188
+  s_1a8aa5bf7eb607::t_6d65a568ece7e4 226-228,233
+  s_1a8aa5bf7eb607::t_c2db259bc8e98e 10,175,179-180,207,213,221,234-235,237,248
+  s_1a8aa5bf7eb607::t_134bd38172d7c5 82,214-218
+  s_1a8aa5bf7eb607::t_b2be30fb293185 219-220,222,236
+  s_1a8aa5bf7eb607::t_c25dab9319afca 1-9,11-50,54-79,84-174,176-178,182-187,192-194,196-206,208-212,223-224,231-232,238-247,249-286
+experiments/selective/text_sweep.py
+  s_1a8aa5bf7eb607::t_d8381eeccfc795 88,91-93,130-133,135,142,149-150,154-155,157-164
+  s_1a8aa5bf7eb607::t_9d3804b132d497 98-99,129,147,151-153
+  s_1a8aa5bf7eb607::t_5777bc44ee2cae 134,156
+  s_1a8aa5bf7eb607::t_754e844028e9d2 1-87,89-90,94-97,100-128,136-141,143-146,148,165-196
+experiments/selective/projection.py
+  s_1a8aa5bf7eb607::t_0085908c73592b 66-74
+  s_1a8aa5bf7eb607::t_59c34cabbc240e 75-77,81-84
+  s_1a8aa5bf7eb607::t_134bd38172d7c5 78-80
+  s_1a8aa5bf7eb607::t_e6d9ae653c8c3f 1-21,27-30,34-43,45-51,59-60,62-65,85-92,101-102,110-115
+  s_ab4163797e2b47::t_5e5ff88208d642 93-100
+  s_1a8aa5bf7eb607::t_86d1162d55ef91 52,58,61,103-105,107-108,116-128
+  s_1a8aa5bf7eb607::t_1b92615d71ce51 106,109
+  s_1a8aa5bf7eb607::t_e2f907791b09fa 22-26,31-33,44,53-57
+experiments/selective/matched.py
+  s_171d0dfa8cf1b0::t_e437fd55b0fa7d 1-87
+experiments/selective/window.py
+  s_1a8aa5bf7eb607::t_6d0f99fd4c5550 1-8
+experiments/selective/report.py
+  s_1a8aa5bf7eb607::t_6b87db007682ec 138-143
+  s_1a8aa5bf7eb607::t_e2f907791b09fa 19-24,26,54-64,67-70,101-108,112
+  s_1a8aa5bf7eb607::t_e1b30e2ab8d971 1-4,6,8-18,25,27-51,71-73,98-100,109-111,113-120,122,127-129,153-166,168
+  s_1a8aa5bf7eb607::t_57d1e653ab2feb 5,7,74-97,130-137,144-152,167
+  s_1a8aa5bf7eb607::t_701f5609062a58 52-53,65-66
+  s_1a8aa5bf7eb607::t_d5a0c4fea0bc1f 121,123-126
+experiments/selective/transfer_report.py
+  s_1a8aa5bf7eb607::t_5ba1ae53d4b1cf 170-171
+  s_1a8aa5bf7eb607::t_ed8e15ac4c849e 188
+  s_1a8aa5bf7eb607::t_474855f46ff903 75-78,83
+  s_1a8aa5bf7eb607::t_39a46484f7a585 236-238,244-245,255-256,343,385-386,494,559
+  s_1a8aa5bf7eb607::t_431392a33d0f25 79-82,84-86,116
+  s_1a8aa5bf7eb607::t_dbaf48fbab3aae 309-310
+  s_1a8aa5bf7eb607::t_9d9358931ea324 358,521,525,558,561-562,621-656
+  s_1a8aa5bf7eb607::t_125f3702a5ea63 1-67,69-71,89-102,112-115,117-124,126-152,162-169,172-187,189-200,202-212,302,304
+  s_1a8aa5bf7eb607::t_f1e8d17000acd3 557,563-620,662,664-675
+  s_1a8aa5bf7eb607::t_f89ae815c7d51b 213-235,239-243,246-254,257-301,303,305-308,311-342,344-356,359-384,387-493,495-516,518-520,522-524,526-530,532-533,535-556,560,657-659,676-730
+  s_1a8aa5bf7eb607::t_b2be30fb293185 157-160
+  s_1a8aa5bf7eb607::t_c4b857d2f51848 125
+  s_1a8aa5bf7eb607::t_205a0f6a9be914 87-88,103-111,153-156,161
+  s_1a8aa5bf7eb607::t_136ddfdd9c2f46 357,517,531,534
+  s_1a8aa5bf7eb607::t_b0eb8dc2d0d570 68,72-74,201
+  s_1a8aa5bf7eb607::t_6f6101769ffd0d 660-661,663
+LICENSE
+  s_affe2523878704::t_86d570092d007a 3
+experiments/selective/fixed_alignment.py
+  s_1a8aa5bf7eb607::t_6c8347d5aa4c7e 1-69
+experiments/selective/grid_figures.py
+  s_1a8aa5bf7eb607::t_32b1cbe4eb685e 1-51,65-69,81-82,88-95,102-114,126-129,131-137,147,164-169,175-183,192-194,200-201,287-290,293-298
+  s_1a8aa5bf7eb607::t_5b37d6c8d9372f 246-286,291
+  s_1a8aa5bf7eb607::t_5c3a88f0272d42 130,202-204,208-213,221-225,237-238,244-245,292
+  s_1a8aa5bf7eb607::t_7f10157db7fa4f 52-64,70-80,83-87,96-101,115-125,138-146,148-163,170-174,184-191,195-199,205-207,214-220,226-236,239-243
+experiments/selective/text_queue.sh
+  s_1a8aa5bf7eb607::t_64d2a455aa2798 1,3-10,13,15-16,18-20,22-24,26
+  s_1a8aa5bf7eb607::t_5777bc44ee2cae 11,25,27
+  s_affe2523878704::t_1bf0c9fa9d4586 2,12,14,17,21
+experiments/selective/instruction_probe.py
+  s_24ef5273b8554a::t_e8502df8d66b14 13-20,48-49,51,55-56
+  s_24ef5273b8554a::t_c99c646e1b3fb2 28-36,54
+  s_affe2523878704::t_46b9fa4b43a7e2 1
+  s_affe2523878704::t_e184c5f9a13a62 38-44,47
+  s_24ef5273b8554a::t_e313af02ec44cc 2-12,21-27,37,45-46,50,52-53,57-66
+experiments/selective/run.sh
+  s_affe2523878704::t_6ab6aa9fced4f0 2-6
+  s_1a8aa5bf7eb607::t_f7181e323b62f0 1,7-9
+experiments/selective/domain_probe.py
+  s_24ef5273b8554a::t_5db339203268bd 16-17
+  s_affe2523878704::t_7c54c65d6791ce 1,8-11
+  s_affe2523878704::t_923cb3a4d04154 12
+  s_24ef5273b8554a::t_f07c62032676a4 29,34
+  s_24ef5273b8554a::t_c99c646e1b3fb2 2-7,13-15,18-28,30-33,35-38
+experiments/selective/frequency_repeat.py
+  s_1a8aa5bf7eb607::t_ccd346a3d3c6b2 1-7
+  s_1a8aa5bf7eb607::t_501fe26e3fc192 8-9
+  s_1a8aa5bf7eb607::t_6d65a568ece7e4 10-12
+experiments/selective/replicate.sh
+  s_affe2523878704::t_990028b64d4e5f 2,12-13
+  s_1a8aa5bf7eb607::t_59c34cabbc240e 1,3,7-8,10-11,14-15,17
+  s_1a8aa5bf7eb607::t_134bd38172d7c5 4-6,9,16
+experiments/selective/rank_queue.py
+  s_ab4163797e2b47::t_67a200c6663a6a 6
+  s_ab4163797e2b47::t_b72a356b1e88b6 1-5,7-22,24-45,47-80,82-146
+  s_ab4163797e2b47::t_4bb46f28e5b851 46
+  s_ab4163797e2b47::t_407494177b002b 23
+  s_ab4163797e2b47::t_7bf28755fc5dee 81
+experiments/selective/sweep.py
+  s_1a8aa5bf7eb607::t_e2f907791b09fa 54-58,70,73-74,78,81,96,104-106,109-113,127-134,175
+  s_1a8aa5bf7eb607::t_3f15da58e5293d 162-170
+  s_171d0dfa8cf1b0::t_e437fd55b0fa7d 40,84-87
+  s_1a8aa5bf7eb607::t_64d2a455aa2798 119,156-160
+  s_1a8aa5bf7eb607::t_1c246e0cfd31a2 12
+  s_1a8aa5bf7eb607::t_d2c6128a116796 44-47,49-50,69,94,107-108
+  s_1a8aa5bf7eb607::t_1b92615d71ce51 5,37-39,68,88-93,99-100
+  s_1a8aa5bf7eb607::t_91a06479680c88 1-4,6-11,13-25,42-43,48,51-53,59-66,71-72,75-77,79-80,82-83,95,97-98,101-103,114-118,120-126,135-155,161,171-174,176-198
+  s_1a8aa5bf7eb607::t_754e844028e9d2 26-35,41
+  s_1a8aa5bf7eb607::t_6a88061bcbbd3d 36,67
+experiments/selective/transfer_extra.py
+  s_1a8aa5bf7eb607::t_043beb83e13714 31-32,98,129-133
+  s_1a8aa5bf7eb607::t_d14a1fd06368bb 1-18,30,36-39,41-49,54-67,70-95,99-109,112-126,134
+  s_1a8aa5bf7eb607::t_431392a33d0f25 50-51,53
+  s_1a8aa5bf7eb607::t_3c94b1eaa545c1 110-111,127-128
+  s_1a8aa5bf7eb607::t_0085908c73592b 28,33-34,52,97
+  s_1a8aa5bf7eb607::t_134bd38172d7c5 19-27,29,96
+  s_1a8aa5bf7eb607::t_59c34cabbc240e 35,40,68-69
+experiments/selective/slide_results.py
+  s_1a8aa5bf7eb607::t_1aa67b985fa351 17-19,23-24,39-40,42-45,86,96-97,118,120-122,124,127,129-130,141,160-161,165-166,179-182,185-188,190-192,197-200,205-207,209,216-219,224-233,235,237,239,241-243,247-248,253-256,258-271,274-277,280,308,310-314,317-326,328-335,337-341,345
+  s_ab4163797e2b47::t_11cc3edc673485 98
+  s_1a8aa5bf7eb607::t_6cf4d6931c92d2 4,16,90-95,115-117,131,145,279,284
+  s_affe2523878704::t_a8c58769d1b6c7 85
+  s_1a8aa5bf7eb607::t_59be945145e07b 12,142,305-306,309
+  s_1a8aa5bf7eb607::t_926ec2b47ba424 101,103-110,112,114,128,133-135,169-172,213,272
+  s_ab4163797e2b47::t_4251cc71ce6cb9 249
+  s_1a8aa5bf7eb607::t_5f6f2a651b4e50 283,285-287,293-295,298-301,304,316
+  s_ab4163797e2b47::t_705f1c5c2b1839 99-100,102,111,113
+  s_1a8aa5bf7eb607::t_7c0412baed0182 1-3,5-11,13-14,20-21,61,83-84,89,119,123,281-282,307,315,342-344,346
+  s_1a8aa5bf7eb607::t_8c16dc9f8fff89 15,62,125-126,132,136-140,143,154,159,162-164,167-168,175,184,194-196,202-204,208,211-212,214-215,222,238,240,244-246,288-292,296,327,336
+  s_1a8aa5bf7eb607::t_f22721f4c3adda 22,25-38,41,46-60,63-82,87-88,144,146-153,155-158,173-174,176-178,183,189,193,201,210,220-221,223,234,236,250-252,257,273,278,297,302-303
+experiments/selective/matched.sh
+  s_affe2523878704::t_18576468f5ebcc 2-4,7-13,15
+  s_171d0dfa8cf1b0::t_e437fd55b0fa7d 1,5-6,14
+experiments/selective/tasks.py
+  s_1a8aa5bf7eb607::t_e2f907791b09fa 25-36,52-55,61-66,70-73,81-88,91-94,99-109,135-141,160-165
+  s_1a8aa5bf7eb607::t_08d20e981182bb 118-119
+  s_ab4163797e2b47::t_c22955379ca87a 114-117
+  s_1a8aa5bf7eb607::t_f7181e323b62f0 1-24,37-51,56-60,67-69,74-80,89-90,95-98,110-113,120-134,142-159,166-174
+experiments/selective/overnight.py
+  s_ab4163797e2b47::t_1fdc52ab0ede0b 1-11,17-90
+  s_ab4163797e2b47::t_c17980c0092925 12-16
+pyproject.toml
+  s_affe2523878704::t_c260c316172c88 4
+experiments/selective/transfer_extra.sh
+  s_1a8aa5bf7eb607::t_d14a1fd06368bb 1-3
+src/tdl_project/finetune/train.py
+  s_2312a65bf4433a::t_5fedb14b5b996c 162-167,175,177,180-186
+  s_2312a65bf4433a::t_872943ee11519f 158-161,168-174,176,178-179
+  s_2312a65bf4433a::t_6c7447527f198a 26,29
+experiments/selective/paired.py
+  s_1a8aa5bf7eb607::t_9d9358931ea324 10-16,18-38,41
+  s_1a8aa5bf7eb607::t_cbd205ff7b29f1 1-9,17,39-40,42
+src/tdl_project/finetune/config.py
+  s_2312a65bf4433a::t_2d14401f5027ac 42
+  s_2312a65bf4433a::t_79e7908c753177 78-81
+  s_2312a65bf4433a::t_6dc71ada684d9e 39-41
+  s_2312a65bf4433a::t_58a3495cd3d444 82-83
+src/tdl_project/data/metrics.py
+  s_affe2523878704::t_56decb81c66fab 8
+experiments/selective/text_data.py
+  s_1a8aa5bf7eb607::t_6a425d69874a13 1-26,32-41,46-49,51-60,62-71,73,75-77,88-91,93-96,108,112-115,121-122,125-127,137,139,141,143-148,152-153,165-166
+  s_1a8aa5bf7eb607::t_754e844028e9d2 27-31,42-45,50,61,72,74,78-87,92,105-107,109-111,116-120,123-124,128-136,138,140,142,149-151,154-164
+  s_1a8aa5bf7eb607::t_64d2a455aa2798 97-104
+src/tdl_project/finetune/cli.py
+  s_2312a65bf4433a::t_6b651477f32496 85-87
+  s_2312a65bf4433a::t_38e246d571b0d0 88
+  s_2312a65bf4433a::t_5c3b5e8d4ddf86 60-61
+  s_2312a65bf4433a::t_654d8d641404de 54-59
+experiments/selective/label_control.py
+  s_1a8aa5bf7eb607::t_64d2a455aa2798 1-73
+experiments/selective/engine.py
+  s_1a8aa5bf7eb607::t_e2f907791b09fa 31-33,64,68-69,92-93,113,120-124
+  s_1a8aa5bf7eb607::t_06bef0d573b991 1-20,24,27-28,30,34-63,65-67,70-91,94-112,115-119,125-131
+  s_1a8aa5bf7eb607::t_e805cc1d1ca21a 21,25-26
+  s_affe2523878704::t_94692d566db201 22-23
+  s_1a8aa5bf7eb607::t_416132f52e82dd 114
+  s_affe2523878704::t_f25d32b61b6a0f 29
+experiments/selective/semantic.py
+  s_1a8aa5bf7eb607::t_12478f1666f079 2-32,34-43,56-58
+  s_1a8aa5bf7eb607::t_0faf65d497e0b4 47-55
+  s_1a8aa5bf7eb607::t_658489ccab8ad1 1,33,44-46,59-63
+experiments/selective/brief.py
+  s_1a8aa5bf7eb607::t_425a864451e22a 238-239,305,357
+  s_1a8aa5bf7eb607::t_2aea7f0fa96cb4 309,312-318,322,336
+  s_1a8aa5bf7eb607::t_866e22dce15967 328
+  s_1a8aa5bf7eb607::t_a041355006e2ca 9
+  s_1a8aa5bf7eb607::t_9d9d1f003229c7 18-36,45,49-60,62,65,67-89,91-93,96-97,101-107,109,112-113,116-119,123,125-189,193-215,218,220,222-235,240-304,306-308,310-311,319-321,323-327,329-335,337-356
+  s_1a8aa5bf7eb607::t_ace5bf65829f13 1-8,10-17,37-44,46-48,61,63-64,66,94-95,98-100,108,110-111,114-115,120-122,124,190-192,216-217,219,221,236-237
+  s_1a8aa5bf7eb607::t_7aca6d60497ad3 90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b283445c4e4b6692acb530075b8a4f12b6288a9b",
+  "prompts": {},
+  "sessions": {
+    "s_171d0dfa8cf1b0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a285d6-5898-7aa3-83eb-3bceab2fd7ce",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    },
+    "s_1a8aa5bf7eb607": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27eb9-5191-7630-8273-ee7a509ef836",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    },
+    "s_2312a65bf4433a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "b12a751b-38d6-4b94-9a4c-9936d2dbc4de",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    },
+    "s_24ef5273b8554a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28884-94e0-7c32-9b14-6ca6f48585e3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    },
+    "s_ab4163797e2b47": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2e819711-2020-4e2d-a396-74fc9d347d52",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    },
+    "s_affe2523878704": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "3db29e1e-8d2e-43df-9c0b-c89f3d5a9156",
+        "model": "grok-4.7"
+      },
+      "human_author": "Slava Chaunin <67190162+Ssslakter@users.noreply.github.com>"
+    }
+  }
+}
